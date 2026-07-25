@@ -1,0 +1,437 @@
+/* --- ASOSIY SOZLAMALAR --- */
+body {
+    background-color: #0b132b;
+    color: #e2e8f0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 20px;
+}
+
+.dashboard-wrapper {
+    max-width: 1250px;
+    margin: 0 auto;
+    background: #1c2541;
+    border: 1px solid #3a506b;
+    border-radius: 16px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+    overflow: hidden;
+}
+
+/* --- YUQORI HEADER --- */
+.top-header {
+    background: linear-gradient(135deg, #1d3557, #0f172a);
+    color: #ffffff;
+    padding: 15px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 3px solid #e0a96d;
+}
+
+.header-left-brand {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-weight: bold;
+}
+
+.gerb-symbol {
+    font-size: 36px;
+}
+
+.brand-title {
+    font-size: 15px;
+    line-height: 1.3;
+}
+
+.brand-title small {
+    font-size: 11px;
+    color: #94a3b8;
+}
+
+.nav-menu {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.nav-menu .nav-link {
+    color: #cbd5e1;
+    text-decoration: none;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.nav-menu .nav-link.active, .nav-menu .nav-link:hover {
+    background-color: #e0a96d;
+    color: #0b132b;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.flag-symbol {
+    font-size: 28px;
+}
+
+.lang-selector-dropdown {
+    background-color: #0b132b;
+    color: #e0a96d;
+    border: 1px solid #e0a96d;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    outline: none;
+}
+
+/* --- ASOSIY TARKIB (LAYOUT) --- */
+.main-content {
+    display: flex;
+    min-height: 600px;
+}
+
+/* --- CHAP YON PANEL --- */
+.sidebar {
+    width: 280px;
+    background-color: #141b2d;
+    border-right: 1px solid #3a506b;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.user-profile-card {
+    text-align: center;
+    background: #1c2541;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #3a506b;
+}
+
+.avatar-img {
+    font-size: 45px;
+    margin-bottom: 8px;
+}
+
+.user-profile-card h3 {
+    margin: 5px 0;
+    font-size: 16px;
+    color: #ffffff;
+}
+
+.one-id-badge {
+    color: #2ecc71;
+    font-size: 12px;
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+.sidebar-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.side-btn {
+    background: #1c2541;
+    color: #cbd5e1;
+    border: 1px solid #3a506b;
+    padding: 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    text-align: left;
+    transition: 0.2s;
+}
+
+.side-btn:hover {
+    background: #3a506b;
+    color: #fff;
+}
+
+.side-btn.logout {
+    background: rgba(231, 76, 60, 0.1);
+    color: #e74c3c;
+    border-color: rgba(231, 76, 60, 0.3);
+}
+
+.side-btn.logout:hover {
+    background: #e74c3c;
+    color: #fff;
+}
+
+.minimal-logo-img {
+    width: 90px !important;
+    height: 90px !important;
+    object-fit: cover !important;
+    border-radius: 50% !important;
+    display: block !important;
+    margin: 0 auto 8px auto !important;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    border: 2px solid #e0a96d;
+}
+
+.sidebar-logo-box {
+    text-align: center;
+    padding: 10px;
+}
+
+.sidebar-logo-box h4 {
+    margin: 8px 0 0 0;
+    color: #cbd5e1;
+    font-size: 14px;
+}
+
+/* --- O'NG PANEL VA FORMALAR --- */
+.content-panel {
+    flex: 1;
+    padding: 30px;
+    background: #1c2541;
+}
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+.content-header h2 {
+    margin: 0 0 5px 0;
+    color: #ffffff;
+    font-size: 22px;
+}
+
+.header-line {
+    height: 3px;
+    background: #e0a96d;
+    width: 70px;
+    margin-bottom: 25px;
+    border-radius: 2px;
+}
+
+.card {
+    background: #141b2d;
+    border: 1px solid #3a506b;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* --- MUROJAAT FORMASI TUZILISHI (MUKAMMAL) --- */
+.custom-form-card {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.form-row {
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-row label {
+    font-weight: 600;
+    color: #e2e8f0;
+    font-size: 14px;
+}
+
+.form-row input, 
+.form-row select, 
+.form-row textarea {
+    background-color: #0b132b;
+    border: 1px solid #3a506b;
+    color: #ffffff;
+    padding: 12px 15px;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.3s;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.form-row input:focus, 
+.form-row select:focus, 
+.form-row textarea:focus {
+    border-color: #e0a96d;
+}
+
+/* Face ID bloki dizayni */
+.face-id-box-wrapper {
+    background: #0b132b;
+    border: 1px dashed #3a506b;
+    padding: 20px;
+    border-radius: 10px;
+    margin: 25px 0;
+    text-align: center;
+}
+
+.face-id-info {
+    color: #cbd5e1;
+    margin-bottom: 12px;
+    font-size: 14px;
+}
+
+.face-id-btn {
+    background-color: #3a506b;
+    color: #ffffff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.face-id-btn:hover {
+    background-color: #e0a96d;
+    color: #0b132b;
+}
+
+.face-id-status-text {
+    margin-top: 10px;
+    font-size: 13px;
+    color: #f39c12;
+}
+
+/* Yuborish tugmasi */
+.submit-center {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.gold-submit-btn {
+    background-color: #e0a96d;
+    color: #0b132b;
+    border: none;
+    padding: 14px 35px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.gold-submit-btn:hover {
+    background-color: #f3b97d;
+}
+
+.disabled-btn {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.hidden-alert {
+    display: none;
+    margin-top: 15px;
+    padding: 12px;
+    background: rgba(46, 204, 113, 0.2);
+    border: 1px solid #2ecc71;
+    color: #2ecc71;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: bold;
+}
+
+/* --- ONE ID KIRISH TUGMASI (PASTKI QISM) --- */
+.one-id-login-box {
+    text-align: center;
+    padding: 15px;
+    background: #141b2d;
+    border-top: 1px solid #3a506b;
+}
+
+.one-id-btn {
+    background-color: #1d3557;
+    color: #fff;
+    padding: 12px 25px;
+    border: 1px solid #e0a96d;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: 0.3s;
+}
+
+.one-id-btn:hover {
+    background-color: #e0a96d;
+    color: #0b132b;
+}
+
+/* --- BOSHQA ELEMENTLAR --- */
+.solved-issues-grid, .lawyers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.solved-card img, .solved-img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.tag-success {
+    background: rgba(46, 204, 113, 0.2);
+    color: #2ecc71;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: bold;
+    display: inline-block;
+    margin-bottom: 8px;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    color: #fff;
+}
+
+.data-table th, .data-table td {
+    padding: 12px;
+    border-bottom: 1px solid #3a506b;
+    text-align: left;
+}
+
+.status-badge.yellow {
+    background: rgba(241, 196, 15, 0.2);
+    color: #f1c40f;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+}
+
+.region-selector-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 10px;
+}
+
+.region-btn {
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #3a506b;
+    background: #0b132b;
+    color: #fff;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.region-btn:hover {
+    background: #3a506b;
+}

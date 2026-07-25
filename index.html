@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mening Murojaatim.uz - Elektron Platforma</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="dashboard-wrapper">
+
+        <!-- Yuqori menyu va O'zbekiston Respublikasi ramzlari va Bayroq -->
+        <header class="top-header">
+            <div class="header-left-brand">
+                <span class="gerb-symbol">🏛️</span>
+                <span class="brand-title" data-lang-key="brandTitle">O‘ZBEKISTON RESPUBLIKASI<br><small>Elektron Murojaat Platformasi</small></span>
+            </div>
+            <nav class="nav-menu">
+                <a href="#" class="nav-link active" data-target="home-section" data-lang-key="menuHome">Bosh sahifa</a>
+                <a href="#" class="nav-link" data-target="murojaat-section" data-lang-key="menuSend">Murojaat yuborish</a>
+                <a href="#" class="nav-link" data-target="kuzatish-section" data-lang-key="menuTrack">Murojaatlarni kuzatish</a>
+                <a href="#" class="nav-link" data-target="statistika-section" data-lang-key="menuStats">Statistika va Xarita</a>
+                <a href="#" class="nav-link" data-target="profil-section" data-lang-key="menuProfile">Profil</a>
+                <a href="#" class="nav-link" data-target="javob-section" data-lang-key="menuAnswer">Murojaat javobi</a>
+                <a href="#" class="nav-link" data-target="advokat-section" data-lang-key="menuLawyer">Advokat xizmati (Pullik)</a>
+            </nav>
+            <div class="header-right">
+                <span class="flag-symbol">🇺🇿</span>
+                <select id="langSelect" class="lang-selector-dropdown" onchange="changeLanguage(this.value)">
+                    <option value="uz">O‘zbekcha</option>
+                    <option value="ru">Русский</option>
+                    <option value="en">English</option>
+                </select>
+            </div>
+        </header>
+
+        <div class="main-content">
+
+            <!-- Chap yon panel: Logotip bilan -->
+            <aside class="sidebar">
+                <div class="user-profile-card">
+                    <div class="avatar-img">👨‍💼</div>
+                    <h3>Sunnat Abdullayev</h3>
+                    <p class="one-id-badge">One ID: Verified (Faol)</p>
+                </div>
+                <div class="sidebar-buttons">
+                    <button class="side-btn" id="settingsBtn" data-lang-key="settingsBtn">⚙️ Sozlamalar</button>
+                    <button class="side-btn logout" id="logoutBtn" data-lang-key="logoutBtn">🚪 Chiqish</button>
+                </div>
+                <div class="sidebar-logo-box">
+                    <img src="logo.jpg" alt="Mening Murojaatim Logotipi" class="minimal-logo-img">
+                    <h4 data-lang-key="logoName">Mening Murojaatim</h4>
+                </div>
+            </aside>
+
+            <!-- O'ng asosiy dinamik panel -->
+            <section class="content-panel">
+
+                <!-- 1. BOSH SAHIFA -->
+                <div id="home-section" class="tab-content active">
+                    <div class="content-header">
+                        <h2 data-lang-key="homeHeader">Bosh sahifa - Hal qilingan muammolar</h2>
+                        <div class="header-line"></div>
+                    </div>
+
+                    <div class="solved-issues-grid">
+                        <div class="card solved-card">
+                            <img src="https://images.unsplash.com/photo-1541888946425-d0fbb18fef0b?auto=format&fit=crop&w=600&q=80" alt="Muammo" class="solved-img">
+                            <div class="solved-body">
+                                <span class="tag-success" data-lang-key="solvedBadge">Ijobiy hal etildi</span>
+                                <h3 data-lang-key="issue1Title">Kitob tumanidagi maktabgacha ta'lim muassasasi ta'miri</h3>
+                                <p data-lang-key="issue1Desc">Fuqaro murojaatiga asosan bolalar bog'chasi binosi to'liq kapital ta'mirdan chiqarildi va jihozlandi.</p>
+                                <div class="video-preview-mini" data-lang-key="videoBtn">▶ Videoni ko'rish (Hisobot)</div>
+                            </div>
+                        </div>
+
+                        <div class="card solved-card">
+                            <img src="https://images.unsplash.com/photo-1590381105924-c72589b9ef3f?auto=format&fit=crop&w=600&q=80" alt="Muammo" class="solved-img">
+                            <div class="solved-body">
+                                <span class="tag-success" data-lang-key="solvedBadge">Ijobiy hal etildi</span>
+                                <h3 data-lang-key="issue2Title">Ichimlik suvi tarmog'ini tortish</h3>
+                                <p data-lang-key="issue2Desc">Qashqadaryo viloyati olis hududidagi mahallaga yangi ichimlik suvi quvuri tortilib, aholi toza suv bilan ta'minlandi.</p>
+                                <div class="video-preview-mini" data-lang-key="videoBtn">▶ Videoni ko'rish (Hisobot)</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. MUROJAAT YUBORISH -->
+                <div id="murojaat-section" class="tab-content">
+                    <div class="content-header">
+                        <h2 data-lang-key="sendHeader">Yangi murojaat yuborish</h2>
+                        <div class="header-line"></div>
+                    </div>
+                    
+                    <div class="card custom-form-card">
+                        <form id="realMurojaatForm">
+                            <div class="form-row">
+                                <label data-lang-key="formType">Murojaat turi:</label>
+                                <select required>
+                                    <option value="Ariza">Ariza</option>
+                                    <option value="Taklif">Taklif</option>
+                                    <option value="Shikoyat">Shikoyat</option>
+                                </select>
+                            </div>
+
+                            <div class="form-row">
+                                <label data-lang-key="formPass">Pasport ID (One ID ma'lumotlari):</label>
+                                <input type="text" id="passIdInput" value="AB1234567 (Sunnat Abdullayev)" readonly>
+                            </div>
+
+                            <div class="form-row">
+                                <label data-lang-key="formPhone">Telefon raqami:</label>
+                                <input type="tel" value="+998 90 123 45 67" required>
+                            </div>
+
+                            <div class="form-row">
+                                <label data-lang-key="formRegion">Murojaat yuborilayotgan hudud:</label>
+                                <input type="text" placeholder="Masalan: Qashqadaryo viloyati, Kitob tumani hokimligi..." required>
+                            </div>
+
+                            <div class="form-row">
+                                <label data-lang-key="formHomeRegion">Doimiy yashash hududingiz:</label>
+                                <input type="text" placeholder="Masalan: Toshkent shahri, Yunusobod tumani..." required>
+                            </div>
+
+                            <div class="form-row">
+                                <label data-lang-key="formText">Murojaat matni:</label>
+                                <textarea rows="4" placeholder="Murojaatingiz matnini batafsil yozing..." required></textarea>
+                            </div>
+
+                            <!-- Face ID tekshiruv bloki -->
+                            <div class="face-id-box-wrapper">
+                                <p class="face-id-info" data-lang-key="faceInfo">One ID egasining shaxsini aniqlash uchun Face ID talab etiladi:</p>
+                                <button type="button" class="face-id-btn" id="faceIdBtn" data-lang-key="faceBtn">🪪 Face ID orqali shaxsni tasdiqlash</button>
+                                <div id="faceIdStatus" class="face-id-status-text" data-lang-key="faceStatus">Holat: Tasdiqlanmagan (Tugma yopiq)</div>
+                            </div>
+
+                            <div class="submit-center">
+                                <button type="submit" id="submitMurojaatBtn" class="gold-submit-btn disabled-btn" disabled data-lang-key="submitBtn">Murojaat yuborish</button>
+                            </div>
+                        </form>
+                        <div id="formAlert" class="hidden-alert" data-lang-key="formAlert">Murojaatingiz Face ID muvaffaqiyatli tasdiqlangach qabul qilindi!</div>
+                    </div>
+                </div>
+
+                <!-- 3. MUROJAATLARNI KUZATISH -->
+                <div id="kuzatish-section" class="tab-content">
+                    <div class="content-header">
+                        <h2 data-lang-key="menuTrack">Murojaatlarni kuzatish</h2>
+                        <div class="header-line"></div>
+                    </div>
+                    <div class="card">
+                        <table class="data-table">
+                            <thead><tr><th data-lang-key="thNum">№</th><th data-lang-key="thType">Turi</th><th data-lang-key="thDate">Sana</th><th data-lang-key="thStatus">Holati</th></tr></thead>
+                            <tbody>
+                                <tr><td>#1528</td><td data-lang-key="tableApp">Ariza (Hokimlik)</td><td>25.07.2026</td><td><span class="status-badge yellow" data-lang-key="statusReview">Ko'rib chiqilmoqda</span></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 4. STATISTIKA VA XARITA -->
+                <div id="statistika-section" class="tab-content">
+                    <div class="content-header">
+                        <h2 data-lang-key="statsHeader">O'zbekiston Respublikasi va Yer sharidagi Xarita Statistika</h2>
+                        <p data-lang-key="statsDesc">Respublikaning 14 ta hududi kesimida umumiy murojaatlar va tahliliy ko'rsatkichlar:</p>
+                        <div class="header-line"></div>
+                    </div>
+
+                    <div class="map-container-box">
+                        <div class="earth-map-banner card">
+                            <div class="globe-icon">🌍</div>
+                            <div class="globe-text">
+                                <h3 data-lang-key="globeTitle">Global Geohududiy Integratsiya</h3>
+                                <p data-lang-key="globeDesc">Platforma O'zbekiston Respublikasining 14 ta ma'muriy hududini global tarmoq va Yer shari xaritasi koordinatalari orqali real vaqt rejimida kuzatib boradi.</p>
+                            </div>
+                        </div>
+
+                        <div class="region-selector-grid" style="margin-top: 15px;">
+                            <button class="region-btn red-zone" onclick="loadRegionData('toshkent_sh')">Toshkent shahri</button>
+                            <button class="region-btn yellow-zone" onclick="loadRegionData('toshkent_vil')">Toshkent viloyati</button>
+                            <button class="region-btn red-zone" onclick="loadRegionData('qashqadaryo')">Qashqadaryo viloyati</button>
+                            <button class="region-btn yellow-zone" onclick="loadRegionData('samarqand')">Samarqand viloyati</button>
+                            <button class="region-btn green-zone" onclick="loadRegionData('buxoro')">Buxoro viloyati</button>
+                            <button class="region-btn yellow-zone" onclick="loadRegionData('fergana')">Farg‘ona viloyati</button>
+                            <button class="region-btn green-zone" onclick="loadRegionData('andijan')">Andijon viloyati</button>
+                            <button class="region-btn yellow-zone" onclick="loadRegionData('namangan')">Namangan viloyati</button>
+                            <button class="region-btn red-zone" onclick="loadRegionData('surxondaryo')">Surxondaryo viloyati</button>
+                            <button class="region-btn green-zone" onclick="loadRegionData('navoiy')">Navoiy viloyati</button>
+                            <button class="region-btn yellow-zone" onclick="loadRegionData('jizzax')">Jizzax viloyati</button>
+                            <button class="region-btn green-zone" onclick="loadRegionData('sirdaryo')">Sirdaryo viloyati</button>
+                            <button class="region-btn yellow-zone" onclick="loadRegionData('xorazm')">Xorazm viloyati</button>
+                            <button class="region-btn red-zone" onclick="loadRegionData('qoraqalpogiston')">Qoraqalpog‘iston Resp.</button>
+                        </div>
+
+                        <div id="regionDetailsCard" class="card region-info-card" style="margin-top: 15px;">
+                            <h3 data-lang-key="regionInfoTitle">Hudud haqida umumiy ma'lumot</h3>
+                            <p class="select-hint" data-lang-key="regionInfoHint">Batafsil ko'rish uchun yuqoridagi 14 ta hududdan birini tanlang.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5. PROFIL -->
+                <div id="profil-section" class="tab-content">
+                    <div class="content-header">
+                        <h2 data-lang-key="profileHeader">Foydalanuvchi profili (One ID & Pasport)</h2>
+                        <div class="header-line"></div>
+                    </div>
+                    <div class="card profile-card-box">
+                        <div class="profile-flex">
+                            <div class="profile-avatar-big">👨‍💼</div>
+                            <div class="profile-details-list">
+                                <p><strong data-lang-key="profName">F.I.Sh.:</strong> Sunnat Abdullayev</p>
+                                <p><strong data-lang-key="profPass">Pasport ID:</strong> AB1234567 (O'zbekiston Respublikasi)</p>
+                                <p><strong data-lang-key="profStatus">One ID Status:</strong> Tasdiqlangan va ulangan</p>
+                                <p><strong data-lang-key="profGroup">Jamoa / Guruh:</strong> DJB100-25 ("Yosh O'zbekiston liderlari")</p>
+                                <p><strong data-lang-key="profAddress">Doimiy manzil:</strong> Qashqadaryo viloyati, Kitob tumani</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 6. MUROJAAT JAVOBI -->
+                <div id="javob-section" class="tab-content">
+                    <div class="content-header">
+                        <h2 data-lang-key="menuAnswer">Murojaat javoblari</h2>
+                        <div class="header-line"></div>
+                    </div>
+                    <div class="card">
+                        <div class="answer-box">
+                            <h4 data-lang-key="ansTitle">#1492-sonli murojaat yuzasidan rasmiy javob</h4>
+                            <p data-lang-key="ansDesc">Sizning murojaatingiz to'liq o'rganib chiqildi va ijobiy hal etildi.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 7. ADVOKAT XIZMATI -->
+                <div id="advokat-section" class="tab-content">
+                    <div class="content-header">
+                        <h2 data-lang-key="advHeader">Pullik Advokat Xizmati va Huquqiy Yordam</h2>
+                        <p data-lang-key="advDesc">Barcha huquqiy yo'nalishlar bo'yicha mutaxassis advokatlarni tanlang:</p>
+                        <div class="header-line"></div>
+                    </div>
+
+                    <div class="card">
+                        <div class="form-row">
+                            <label data-lang-key="advSelectLabel">Barcha huquqiy yo'nalishlar:</label>
+                            <select id="lawCategorySelect" onchange="filterLawyers()">
+                                <option value="fuqarolik">Fuqarolik huquqi</option>
+                                <option value="jinoyat">Jinoyat huquqi</option>
+                                <option value="mehnat">Mehnat huquqi</option>
+                                <option value="mamuriy">Ma’muriy huquq</option>
+                                <option value="tadbirkorlik">Tadbirkorlik va biznes huquqi</option>
+                                <option value="oila">Oila va nikoh huquqi</option>
+                                <option value="uyjoy">Uy-joy va yer masalalari</option>
+                                <option value="soliq">Soliq va moliya huquqi</option>
+                                <option value="meros">Meros huquqi</option>
+                                <option value="talim">Ta'lim va yoshlar huquqi</option>
+                            </select>
+                        </div>
+
+                        <div id="lawyersListContainer" class="lawyers-grid"></div>
+                    </div>
+                </div>
+
+            </section>
+        </div>
+        
+        <!-- One ID orqali kirish tugmasi pastki qismda -->
+        <div class="one-id-login-box" style="text-align: center; padding: 15px; background: #f8fafc; border-top: 1px solid #e2e8f0;">
+            <button type="button" onclick="loginWithOneID()" class="one-id-btn" style="background-color: #0284c7; color: #fff; padding: 10px 20px; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;">
+                <span>🏛️</span> O‘zbekiston Respublikasi One ID orqali kirish
+            </button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
